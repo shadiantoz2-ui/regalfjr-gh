@@ -4,6 +4,7 @@ import {
   canRoleEnterData,
   computePublicLeaderboard,
   emailDocKey,
+  filterDayAttendanceRows,
   formatAttendanceRecorderLabel,
   normalizePastAttendanceDates,
   resolveRoleForAccount,
@@ -117,5 +118,18 @@ describe("Firebase Staff & Attendance Domain", () => {
     expect(formatAttendanceRecorderLabel("  عمران الصغير  ")).toBe("عمران الصغير");
     expect(formatAttendanceRecorderLabel("   ")).toBe("غير معروف");
     expect(formatAttendanceRecorderLabel(null)).toBe("غير معروف");
+  });
+
+  it("filters specific-day attendance rows with Arabic normalization", () => {
+    const rows = [
+      { id: "1", full_name: "أحمد العتيبي" },
+      { id: "2", full_name: "عبد الله الخالد" },
+      { id: "3", full_name: "حمزة الغربي" },
+    ];
+    expect(filterDayAttendanceRows(rows, "   ")).toHaveLength(3);
+    expect(filterDayAttendanceRows(rows, "احمد")).toEqual([{ id: "1", full_name: "أحمد العتيبي" }]);
+    expect(filterDayAttendanceRows(rows, "عبدالله")).toEqual([{ id: "2", full_name: "عبد الله الخالد" }]);
+    expect(filterDayAttendanceRows(rows, "حمزه")).toEqual([{ id: "3", full_name: "حمزة الغربي" }]);
+    expect(filterDayAttendanceRows(rows, "سعيد")).toEqual([]);
   });
 });

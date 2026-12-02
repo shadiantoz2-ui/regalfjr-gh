@@ -194,3 +194,13 @@ export function formatAttendanceRecorderLabel(recordedByName?: string | null): s
   const clean = recordedByName?.trim();
   return clean ? clean : "غير معروف";
 }
+
+export function filterDayAttendanceRows<T extends { full_name: string }>(
+  rows: readonly T[],
+  query: string,
+): T[] {
+  const normalizedQuery = normalizeName(query);
+  if (!normalizedQuery) return [...rows];
+  return rows.filter((row) => normalizeName(row.full_name).includes(normalizedQuery));
+}
+

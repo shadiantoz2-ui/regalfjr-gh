@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1323" />
+      <stop offset="65%" stop-color="#141a2e" />
+      <stop offset="100%" stop-color="#221f29" />
+    </linearGradient>
+    <radialGradient id="dawn-glow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#ebb94e" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#ebb94e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ghufran-gold" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FDF0B5" />
+      <stop offset="48%" stop-color="#EBB94E" />
+      <stop offset="100%" stop-color="#C48422" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg-sky)" />
+  <circle cx="256" cy="240" r="210" fill="url(#dawn-glow)" />
+  <g transform="translate(86 86) scale(1.545)">
+    <path d="M179 11a7 7 0 1 0 5.5 11.3 5.5 5.5 0 1 1-5.5-11.3Z" fill="url(#ghufran-gold)" />
+    <rect x="177.2" y="21" width="2.6" height="6" rx="1.2" fill="url(#ghufran-gold)" />
+    <path d="M161 60V46c0-10.5 7.6-19 17-19s17 8.5 17 19v14h-8.5V46.5c0-5.2-3.8-9.5-8.5-9.5s-8.5 4.3-8.5 9.5V60H161Z" fill="url(#ghufran-gold)" />
+    <rect x="175" y="45" width="6" height="12" rx="2" fill="url(#ghufran-gold)" />
+    <rect x="161" y="64" width="11" height="29" rx="1.5" fill="url(#ghufran-gold)" />
+    <rect x="184" y="64" width="11" height="44" rx="1.5" fill="url(#ghufran-gold)" />
+    <path d="M184 92L161 117v27h11v-22.5l23-24.5V89l-11 3Z" fill="url(#ghufran-gold)" />
+    <rect x="184" y="114" width="11" height="30" rx="1.5" fill="url(#ghufran-gold)" />
+    <rect x="73" y="149" width="122" height="9" rx="2" fill="url(#ghufran-gold)" />
+    <rect x="128" y="135" width="44" height="9" rx="1.5" fill="url(#ghufran-gold)" />
+    <path d="M128 112h29v24h-10v-14h-19v-10Z" fill="url(#ghufran-gold)" />
+    <rect x="142" y="96" width="9" height="9" rx="1.5" fill="url(#ghufran-gold)" />
+    <path d="M84 112h31v32H73v-9h31v-13H94v10H84v-20Z" fill="url(#ghufran-gold)" />
+    <path d="M96 97c2-3.5 6.5-3.5 8.5 0l-4.25 6.5L96 97Z" fill="url(#ghufran-gold)" />
+    <path d="M55 112h11v46H37v-9h18v-37Z" fill="url(#ghufran-gold)" />
+    <rect x="40" y="95" width="10" height="49" rx="1.5" fill="url(#ghufran-gold)" />
+    <path d="M17 120h10v28h12v10H17v-38Z" fill="url(#ghufran-gold)" />
+    <rect x="27" y="104" width="9" height="9" rx="1.5" fill="url(#ghufran-gold)" />
+    <text x="110" y="194" text-anchor="middle" fill="url(#ghufran-gold)" font-size="25" font-weight="700" font-family="sans-serif">مسجد الغفران</text>
+  </g>
+</svg>

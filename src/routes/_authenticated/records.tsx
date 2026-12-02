@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Suspense, useEffect, useState } from "react";
-import { CalendarDays, Download, FileSpreadsheet, History, Loader2, Trash2, UserCheck } from "lucide-react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { CalendarDays, Download, FileSpreadsheet, History, Loader2, Search, Trash2, UserCheck, X } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { VoiceNamePicker } from "@/components/VoiceNamePicker";
@@ -17,7 +17,7 @@ import {
   studentsQuery,
 } from "@/lib/data";
 import { formatDateLong, localDateKey } from "@/lib/arabic";
-import { formatAttendanceRecorderLabel } from "@/lib/firebase/domain";
+import { filterDayAttendanceRows, formatAttendanceRecorderLabel } from "@/lib/firebase/domain";
 
 export const Route = createFileRoute("/_authenticated/records")({
   head: () => ({
@@ -167,22 +167,65 @@ function DayList({ date }: { date: string }) {
   const { data } = useSuspenseQuery(dayAttendanceQuery(date));
   const qc = useQueryClient();
   const [revealedId, setRevealedId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     setRevealedId(null);
+    setSearchQuery("");
   }, [date]);
+
+  const filtered = useMemo(() => filterDayAttendanceRows(data, searchQuery), [data, searchQuery]);
+  const isFiltering = searchQuery.trim().length > 0;
 
   return (
     <div className="mt-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <p className="text-primary">{formatDateLong(date)}</p>
-        <span className="rounded-full bg-gradient-gold px-3 py-0.5 font-bold text-primary-foreground">{data.length}</span>
+        <span className="rounded-full bg-gradient-gold px-3 py-0.5 font-bold text-primary-foreground tabular-nums">
+          {isFiltering && filtered.length !== data.length ? `${filtered.length} / ${data.length}` : data.length}
+        </span>
       </div>
+      {data.length > 0 && (
+        <div className="relative mt-3">
+          <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="ابحث عن طالب في هذا اليوم..."
+            aria-label="ابحث عن طالب في حضور هذا اليوم"
+            className="h-11 rounded-xl bg-background/40 pr-9 pl-9"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="مسح البحث"
+              className="absolute top-1/2 left-3 -translate-y-1/2 cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <X className="size-4" />
+            </button>
+          )}
+        </div>
+      )}
       {data.length === 0 ? (
         <p className="mt-4 text-center text-muted-foreground">لا يوجد حضور في هذا اليوم</p>
+      ) : filtered.length === 0 ? (
+        <div className="mt-4 rounded-2xl border border-border/70 bg-background/30 px-4 py-6 text-center">
+          <p className="text-sm text-muted-foreground">لا توجد نتائج مطابقة للبحث «{searchQuery.trim()}»</p>
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            className="mt-2 cursor-pointer text-xs font-medium text-primary hover:underline"
+          >
+            عرض جميع الطلاب ({data.length})
+          </button>
+        </div>
       ) : (
         <ul className="mt-3 divide-y divide-border">
-          {data.map((r, i) => {
+          {filtered.map((r, i) => {
             const isRevealed = revealedId === r.id;
             const recorderName = formatAttendanceRecorderLabel(r.recorded_by_name);
             return (
